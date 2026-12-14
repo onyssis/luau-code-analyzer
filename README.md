@@ -1,29 +1,57 @@
 ![Luau Code Analyzer. Offline syntax and type checks for Luau.](banner.png)
 
-Check a Luau script in your browser, even offline. The app runs the [Luau 0.750 checker](https://github.com/luau-lang/luau/releases/tag/0.750) in a worker. Your script is never executed or sent to a server.
+Check Luau scripts locally. Open a single HTML file, run the checker from a terminal, or ask a coding agent to refactor a module. All three use the same [Luau 0.750](https://github.com/luau-lang/luau/releases/tag/0.750) checker.
 
-[**Download the offline app**](https://github.com/onyssis/luau-code-analyzer/releases/latest/download/Luau-Code-Analyzer.html) · [Releases](https://github.com/onyssis/luau-code-analyzer/releases) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[**Download the app**](https://github.com/onyssis/luau-code-analyzer/releases/latest/download/Luau-Code-Analyzer.html) · [**Get the agent skill**](https://github.com/onyssis/luau-code-analyzer/releases/latest/download/luau-refactor.zip) · [Terminal guide](#terminal) · [Release notes](https://github.com/onyssis/luau-code-analyzer/releases)
 
-![Editor with a quest reward example](preview.png)
+![Black editor showing a quest reward script and three clickable diagnostics](preview.png)
 
-## Quick start
+## Try the browser app
 
-Download the HTML file above and open it in a modern desktop browser. Use **Open file** or paste code into the editor. Click any diagnostic to select the affected line. Press Ctrl+Enter or Cmd+Enter to check manually. The Save button saves a new UTF-8 copy. Export JSON saves a JSON report.
+Open the downloaded HTML file in a desktop browser. In the example, click the error on line 26. Change `level = "5"` to `level = 5`. The error disappears while the other findings stay visible.
 
-Try changing the example's level from "5" to 5. The type error disappears. Add --!strict on the first line of your own script for more type checking.
+Use **Open file** for your own script. **Ctrl+Enter** or **Cmd+Enter** runs a manual check. **Save** downloads a copy. **Export JSON** includes every diagnostic, even when a filter is active.
 
-The line overview marks findings by position across the file. Results appear in batches of 60. Export includes all findings, regardless of the active filter. The elapsed time includes worker startup on the first analysis. Subsequent checks reuse the loaded engine unless interrupted.
+## Agent skill
 
-## Scope
+[Download luau-refactor.zip](https://github.com/onyssis/luau-code-analyzer/releases/latest/download/luau-refactor.zip) and extract the entire `luau-refactor` folder into your agent's skills directory. For Codex the default is `~/.codex/skills/`. Use Node.js 22 or newer. Open a new session and try this request.
 
-- Single UTF-8 files up to 300,000 characters. Analysis stops after 12 seconds.
-- Standalone Luau syntax and type errors. Roblox globals, Studio types and dependencies in other files are unavailable and can trigger unknown-name errors.
-- Optional review via severity filters. Unused local and print hints are approximate text checks. They skip scripts containing backticks or backslash-z escapes and can miss shadowed variables. Highlighting uses a Lua grammar with extra Luau tokens.
-- The editor keeps changes in memory. Save before leaving. Files opened in one tab share undo history.
+> Use $luau-refactor on src/Inventory.luau. Preserve the public API, fix type errors, check for repeated work in loops and test the result. Show what changed.
+
+The agent records a baseline, reviews callers and edits the requested code. It checks the changes against the baseline and runs relevant tests when available. The bundled checker itself only reads files. Your agent handles editing and may send code to its model provider.
+
+[Read the skill instructions](skills/luau-refactor/SKILL.md) · [Inspect the runner](skills/luau-refactor/scripts/analyze.cjs)
+
+![Strict mode reports one error for a string assigned to a numeric level and zero after the value becomes a number.](comparison.png)
+
+## Terminal
+
+From the repository root, replace `src` with your file or directory. The headless checker needs no browser or npm packages.
+
+~~~sh
+node skills/luau-refactor/scripts/analyze.cjs src > before.json
+# Edit your scripts, then compare the same files.
+node skills/luau-refactor/scripts/analyze.cjs --compare before.json src
+~~~
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | No checker errors. Hints may remain. |
+| 1 | Checker errors found. The JSON report is valid. |
+| 2 | Incomplete scan. Check the error message before comparing. |
+
+A comparison lists added and resolved diagnostics. It counts repeated messages separately and ignores line movement. Keep the working directory and file set unchanged between scans. Scan new files separately.
+
+## Limits
+
+- Each file is checked independently, up to 300,000 characters and 12 seconds per check. Use UTF-8 text. Directory scans skip symlinks, `.git`, `node_modules`, `vendor`, `.venv`, `Packages` and `_Index`.
+- Standalone Luau cannot resolve Roblox Studio globals and cross-file types. Confirm environment-specific findings in Studio or your project tools.
+- Unused locals and print calls are heuristic hints. They can miss shadowing and skip scripts with backticks or backslash-z escapes.
+- The app keeps edits in memory. Files opened in one tab share undo history. Save before closing. Review reports for private snippets before sharing.
 
 ## Build and test
 
-Use Node.js 24 with npm. The official Luau.Web.js is vendored as luau.js and verified by SHA-256 during the build. Keep its original line endings.
+Use Node.js 24 and npm for the browser build. The build verifies the SHA-256 digest of the vendored engine in `luau.js`.
 
 ~~~sh
 npm ci
@@ -32,12 +60,10 @@ npx playwright-core install chromium --only-shell
 npm test
 ~~~
 
-The build creates the self-contained **Luau Code Analyzer.html** file. index.html is a template. Tests run in Chromium and regenerate preview.png.
+The build creates **Luau Code Analyzer.html**. The browser tests regenerate the screenshots. Run `node test-headless.mjs` for the CLI tests alone. To assemble a standalone skill, run `node package-skill.mjs` with a fresh output directory. The default destination is `dist/luau-refactor`.
 
-## Contributing
+## Project
 
-For a checker bug, include the smallest reproducible script, expected result, browser version and observed message. Remove private code. Add a regression case to test.mjs with fixes.
+[Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Luau license](LUAU-LICENSE.txt)
 
-MIT license for this project. Luau retains its own MIT notice in LUAU-LICENSE.txt. Third-party notices are embedded in the built HTML.
-
-
+For a bug report, include a minimal script, the expected result and the analyzer version. Remove private data first.

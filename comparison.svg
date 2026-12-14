@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="284" viewBox="0 0 1000 284">
+<rect width="1000" height="284" fill="#0c0d0f"/>
+<g font-family="Arial,sans-serif" fill="#f6f7f8">
+<text x="36" y="49" font-size="25" font-weight="bold">The same check, before and after</text>
+<text x="960" y="48" font-size="18" fill="#a3b2b5" text-anchor="end">Luau 0.750  /  strict</text>
+<g transform="translate(36 81)">
+<rect width="450" height="162" rx="6" fill="#14181c" stroke="#293036"/>
+<path d="M1 5V157" stroke="#ffca6b" stroke-width="4"/>
+<text x="22" y="38" font-size="19" font-weight="bold" fill="#ffca6b">Before   /   1 error</text>
+<g font-family="Consolas, monospace" font-size="21" fill="#ecf0f2">
+<text x="22" y="78" fill="#97a9b2">--!strict</text>
+<text x="22" y="107"><tspan fill="#51d6b8">local</tspan> level: number = <tspan fill="#ffca6b">"5"</tspan></text>
+<text x="22" y="136"><tspan fill="#51d6b8">return</tspan> level</text></g></g><g transform="translate(514 81)">
+<rect width="450" height="162" rx="6" fill="#14181c" stroke="#293036"/>
+<path d="M1 5V157" stroke="#51d6b8" stroke-width="4"/>
+<text x="22" y="38" font-size="19" font-weight="bold" fill="#51d6b8">After   /   0 errors</text>
+<g font-family="Consolas, monospace" font-size="21" fill="#ecf0f2">
+<text x="22" y="78" fill="#97a9b2">--!strict</text>
+<text x="22" y="107"><tspan fill="#51d6b8">local</tspan> level: number = <tspan fill="#51d6b8">5</tspan></text>
+<text x="22" y="136"><tspan fill="#51d6b8">return</tspan> level</text></g></g>
+</g></svg>

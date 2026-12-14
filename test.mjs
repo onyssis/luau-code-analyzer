@@ -8,24 +8,25 @@ try {
   p.setDefaultTimeout(5000);
   await p.goto(new URL("Luau Code Analyzer.html", import.meta.url).href);
   const done = () => p.getByText("Analysis complete").waitFor();
-  await p.waitForTimeout(850);
+  await done();
+  await p.evaluate(() => document.fonts.ready);
   console.log(await p.locator("aside").innerText());
   await p.screenshot({ path: "preview.png" });
   await done();
   await p.locator(".issue").first().click();
   assert.match(await p.locator("#pos").innerText(), /Ln 11/);
+  let index = 0;
   for (const [src, n] of [
     ["--!strict\nlocal a: number = true\nreturn a", 1],
     ["local =", 1],
     ["-- print(1)\nreturn 4", 0],
   ]) {
-    await p
-      .locator("#file")
-      .setInputFiles({
-        name: "test.luau",
-        mimeType: "text/plain",
-        buffer: Buffer.from(src),
-      });
+    await p.locator("#file").setInputFiles({
+      name: "test" + ++index + ".luau",
+      mimeType: "text/plain",
+      buffer: Buffer.from(src),
+    });
+    await p.getByText("test" + index + ".luau", { exact: true }).waitFor();
     await done();
     console.log(await p.locator("aside").innerText());
     if (n) assert.ok(await p.locator(".error.issue").count());
@@ -48,13 +49,12 @@ try {
   assert.equal(p.workers()[0], before);
   console.log("Warm analysis:", await elapsed());
   p.on("dialog", (d) => d.accept());
-  await p
-    .locator("#file")
-    .setInputFiles({
-      name: "many.luau",
-      mimeType: "text/plain",
-      buffer: Buffer.from("print(1)\n".repeat(500)),
-    });
+  await p.locator("#file").setInputFiles({
+    name: "many.luau",
+    mimeType: "text/plain",
+    buffer: Buffer.from("print(1)\n".repeat(500)),
+  });
+  await p.getByText("many.luau", { exact: true }).waitFor();
   await done();
   assert.equal(await p.locator("#total").innerText(), "500");
   assert.equal(await p.locator(".issue").count(), 60);

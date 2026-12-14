@@ -14,10 +14,10 @@
     "playwright-core": "^1.66.0"
   },
   "name": "luau-code-analyzer",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node test.mjs"
+    "test": "node test-headless.mjs && node test.mjs"
   }
 }
