@@ -1,8 +1,17 @@
-![Luau Code Analyzer. Offline syntax and type checks for Luau.](banner.png)
+[![Luau Code Analyzer • Luau Refactor agent skill](refactor.png)](https://github.com/onyssis/luau-refactor)
 
-Check Luau scripts locally. Open a single HTML file, run the checker from a terminal, or ask a coding agent to refactor a module. All three use the same [Luau 0.750](https://github.com/luau-lang/luau/releases/tag/0.750) checker.
+**[Download Luau Refactor](https://github.com/onyssis/luau-refactor/releases/latest/download/luau-refactor.zip)** · [Install in Codex](https://github.com/onyssis/luau-refactor#install) · [Skill repository](https://github.com/onyssis/luau-refactor) · [Offline app](https://github.com/onyssis/luau-code-analyzer/releases/latest/download/Luau-Code-Analyzer.html)
 
-[**Download the app**](https://github.com/onyssis/luau-code-analyzer/releases/latest/download/Luau-Code-Analyzer.html) · [**Get the agent skill**](https://github.com/onyssis/luau-code-analyzer/releases/latest/download/luau-refactor.zip) · [Terminal guide](#terminal) · [Release notes](https://github.com/onyssis/luau-code-analyzer/releases)
+~~~text
+$luau-refactor src/Inventory.luau
+Fix type errors, review repeated work and verify the changes.
+~~~
+
+# Luau Code Analyzer
+
+Check scripts in the browser, scan a folder in the terminal or ask your agent to edit a module. All three use the same [Luau 0.750](https://github.com/luau-lang/luau/releases/tag/0.750) checker.
+
+[**Download the app**](https://github.com/onyssis/luau-code-analyzer/releases/latest/download/Luau-Code-Analyzer.html) · [Agent skill](#agent-skill) · [Terminal guide](#terminal) · [Release notes](https://github.com/onyssis/luau-code-analyzer/releases)
 
 ![Black editor showing a quest reward script and three clickable diagnostics](preview.png)
 
@@ -14,7 +23,7 @@ Use **Open file** for your own script. **Ctrl+Enter** or **Cmd+Enter** runs a ma
 
 ## Agent skill
 
-[Download luau-refactor.zip](https://github.com/onyssis/luau-code-analyzer/releases/latest/download/luau-refactor.zip) and extract the entire `luau-refactor` folder into your agent's skills directory. For Codex the default is `~/.codex/skills/`. Use Node.js 22 or newer. Open a new session and try this request.
+[Download luau-refactor.zip](https://github.com/onyssis/luau-refactor/releases/latest/download/luau-refactor.zip) and extract the entire `luau-refactor` folder into your agent's skills directory. For Codex the default is `~/.codex/skills/`. Use Node.js 22 or newer. Open a new session and try this request.
 
 > Use $luau-refactor on src/Inventory.luau. Preserve the public API, fix type errors, check for repeated work in loops and test the result. Show what changed.
 
@@ -67,3 +76,4 @@ The build creates **Luau Code Analyzer.html**. The browser tests regenerate the 
 [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT license](LICENSE) · [Luau license](LUAU-LICENSE.txt)
 
 For a bug report, include a minimal script, the expected result and the analyzer version. Remove private data first.
+
