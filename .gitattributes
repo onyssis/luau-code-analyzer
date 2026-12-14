@@ -1,0 +1,4 @@
+*.png binary
+*.js text eol=lf
+*.mjs text eol=lf
+luau.js -text

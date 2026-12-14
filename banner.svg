@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="178" viewBox="0 0 1000 178">
+<defs><linearGradient id="sea"><stop stop-color="#14ab86"/><stop offset=".54" stop-color="#43d2b4"/><stop offset="1" stop-color="#38bdf2"/></linearGradient><mask id="cut"><circle cx="862" cy="98" r="57" fill="white"/><circle cx="883" cy="79" r="19"/><path d="M807 153 930 30 894 84Z"/></mask></defs>
+<rect width="1000" height="178" fill="#0c0d0f"/>
+<rect width="1000" height="178" fill="url(#sea)"/>
+<g font-family="Arial,sans-serif" fill="#071412">
+<text x="39" y="96" font-size="62" letter-spacing="-3" font-weight="bold">Luau Code Analyzer</text>
+<text x="43" y="143" font-size="24" font-weight="bold">Offline syntax and type checks for Luau</text>
+<g transform="rotate(-17 875 88)" stroke="#0b2929" fill="none">
+<ellipse cx="875" cy="88" rx="89" ry="55" stroke-opacity="0.49"/><ellipse cx="875" cy="88" rx="110" ry="66" stroke-opacity="0.435"/><ellipse cx="875" cy="88" rx="131" ry="77" stroke-opacity="0.38"/><ellipse cx="875" cy="88" rx="152" ry="88" stroke-opacity="0.32499999999999996"/><ellipse cx="875" cy="88" rx="173" ry="99" stroke-opacity="0.27"/><ellipse cx="875" cy="88" rx="194" ry="110" stroke-opacity="0.21499999999999997"/><ellipse cx="875" cy="88" rx="215" ry="121" stroke-opacity="0.15999999999999998"/><ellipse cx="875" cy="88" rx="236" ry="132" stroke-opacity="0.10499999999999998"/>
+</g>
+<circle cx="875" cy="88" r="76" fill="none" stroke="#0b1516" stroke-width="3" stroke-dasharray="335 13 82 48"/>
+<rect width="1000" height="178" fill="#0b1516" mask="url(#cut)"/>
+<circle cx="929" cy="34" r="16" fill="#0b1516"/>
+
+</g></svg>

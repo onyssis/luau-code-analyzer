@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luau Code Analyzer</title><link rel="icon" href="ICON"><style>CSS</style>
+<header><img src="ICON" alt=""><h1>Luau <span>Code Analyzer</span></h1><div class="grow"></div>
+<button id="openFile" class="key"><svg viewBox="0 0 20 20"><path d="M2 16V4h6l2 2h7v3M2 16l3-7h14l-3 7z"/></svg>Open file</button><input hidden type=file accept=".lua,.luau,.txt" id="file">
+<button id="save" class="key" title="Download a copy"><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Save</button>
+<button id="run" class="key"><b></b>Analyze <kbd>Ctrl ↵</kbd></button></header>
+<main><section><div class="bar"><span class="source" aria-hidden="true">/&gt;</span><strong id="name"></strong><span class="grow"></span>
+<button id="sample" title="Load example">Example</button><button id="clear" title="Clear editor">Clear</button></div>
+<div id="editor"></div></section>
+<aside><div class="bar"><strong>Diagnostics</strong><span id="total"></span><span class="grow"></span><button id="report" class="key" title="Export JSON report">Export JSON</button></div>
+<nav aria-label="Filter diagnostics"></nav><div id="list"></div>
+<div class="base"><div class="maphead">Line overview <span id="range"></span></div><canvas id="map" height="38" aria-label="Diagnostic positions in file"></canvas>
+<label><input type="checkbox" checked id="auto"><span></span>Auto-analyze</label></div>
+</aside></main>
+<footer><span id="status" role="status">Loading checker…</span><span id="elapsed"></span><span class="grow"></span><span id="pos"></span><span id="lines"></span><span>Luau 0.750</span><span>Local only</span></footer>
+<script id="worker" type="text/plain">WORKER</script><script>APP</script></html>
