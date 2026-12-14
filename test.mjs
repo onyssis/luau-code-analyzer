@@ -1,3 +1,5 @@
+import { unzipSync } from "fflate";
+import { readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 const browser = await chromium.launch();
@@ -6,6 +8,7 @@ try {
   p.on("pageerror", console.error);
   p.on("console", (m) => console.log(m.text().slice(0, 200)));
   p.setDefaultTimeout(5000);
+  await p.context().setOffline(true);
   await p.goto(new URL("Luau Code Analyzer.html", import.meta.url).href);
   const done = () => p.getByText("Analysis complete").waitFor();
   await done();
@@ -13,6 +16,20 @@ try {
   console.log(await p.locator("aside").innerText());
   await p.screenshot({ path: "preview.png" });
   await done();
+  await p.locator("#skill").click();
+  const skillFile = p.waitForEvent("download");
+  await p.locator("#saveSkill").click();
+  const archive = await skillFile;
+  assert.equal(archive.suggestedFilename(), "luau-refactor.zip");
+  const entries = unzipSync(readFileSync(await archive.path()));
+  assert.equal(Object.keys(entries).length, 7);
+  for (const [name, data] of Object.entries(entries)) {
+    const file = name.startsWith("luau-refactor/assets/")
+      ? name.slice("luau-refactor/assets/".length)
+      : "skills/" + name;
+    assert.deepEqual(Buffer.from(data), readFileSync(file));
+  }
+  await p.keyboard.press("Escape");
   await p.locator(".issue").first().click();
   assert.match(await p.locator("#pos").innerText(), /Ln 11/);
   let index = 0;

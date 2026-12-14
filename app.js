@@ -187,9 +187,27 @@ function render(limit = 60) {
   if (!list.children.length)
     list.append(issues.length ? "No matching diagnostics" : "No issues found");
 }
-const url = URL.createObjectURL(
-  new Blob([$("worker").textContent], { type: "text/javascript" }),
+import { unzipSync } from "fflate";
+const bundle = Uint8Array.from(atob($("bundle").textContent), (c) =>
+  c.charCodeAt(0),
 );
+$("bundle").remove();
+function checkerURL() {
+  const files = unzipSync(bundle);
+  return URL.createObjectURL(
+    new Blob(
+      [
+        files["luau-refactor/assets/luau.js"],
+        "\n;",
+        files["luau-refactor/assets/worker.js"],
+      ],
+      { type: "text/javascript" },
+    ),
+  );
+}
+const url = checkerURL();
+$("skill").onclick = () => $("skillDialog").showModal();
+$("saveSkill").onclick = () => download("luau-refactor.zip", bundle);
 function stop() {
   $("status").className = "";
   clearTimeout(timer);

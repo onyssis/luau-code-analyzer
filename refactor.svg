@@ -9,8 +9,8 @@
 <circle cx="0" cy="0" r="16" fill="#aeffe2"/><circle cx="213" cy="0" r="8" fill="#ffcd76"/>
 </g>
 <g font-family="Arial,sans-serif">
-<text x="49" y="61" font-family="Consolas,monospace" letter-spacing="2" font-size="20" fill="#6fe4c6">LUAU CODE ANALYZER   /   AGENT SKILL</text>
-<text x="43" y="160" font-size="89" font-weight="bold" letter-spacing="-4.5" fill="#f4f8f7">Luau <tspan fill="url(#ice)">Refactor</tspan></text>
-<text x="49" y="214" font-size="29" fill="#d2dddf">Check scripts, rewrite code and verify the diff.</text>
+<text x="49" y="61" font-family="Consolas,monospace" letter-spacing="2" font-size="20" fill="#6fe4c6">ONYSSIS   /   OFFLINE TOOLS</text>
+<text x="43" y="160" font-size="60" font-weight="bold" letter-spacing="-4.5" fill="#f4f8f7">Luau <tspan fill="url(#ice)">Code Analyzer</tspan></text>
+<text x="49" y="214" font-size="29" fill="#d2dddf">Includes the Luau Refactor agent skill.</text>
 
 </g></svg>

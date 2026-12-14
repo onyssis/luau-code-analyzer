@@ -11,10 +11,11 @@
     "@lezer/highlight": "^1.2.5",
     "codemirror": "^6.0.2",
     "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
     "playwright-core": "^1.66.0"
   },
   "name": "luau-code-analyzer",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",

@@ -10,7 +10,18 @@
 <aside><div class="bar"><strong>Diagnostics</strong><span id="total"></span><span class="grow"></span><button id="report" class="key" title="Export JSON report">Export JSON</button></div>
 <nav aria-label="Filter diagnostics"></nav><div id="list"></div>
 <div class="base"><div class="maphead">Line overview <span id="range"></span></div><canvas id="map" height="38" aria-label="Diagnostic positions in file"></canvas>
-<label><input type="checkbox" checked id="auto"><span></span>Auto-analyze</label></div>
+<div class="tools"><label><input type="checkbox" checked id="auto"><span></span>Auto-analyze</label><button class="key" id="skill" aria-haspopup="dialog">Agent skill</button></div></div>
 </aside></main>
 <footer><span id="status" role="status">Loading checker…</span><span id="elapsed"></span><span class="grow"></span><span id="pos"></span><span id="lines"></span><span>Luau 0.750</span><span>Local only</span></footer>
-<script id="worker" type="text/plain">WORKER</script><script>APP</script></html>
+<dialog id="skillDialog" aria-labelledby="skillTitle">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="skillTitle">Luau Refactor</h2>
+<p>Give your coding agent the same offline checker used by Luau Code Analyzer. The skill is included in this file.</p>
+<ol><li>Save the ZIP and extract the <code>luau-refactor</code> folder into <code>~/.codex/skills/</code>.</li>
+<li>With Node.js 22 or newer installed, start a new Codex session in your project. Replace the example path with your script.</li></ol>
+<pre>$luau-refactor src/Inventory.luau
+Fix type errors, preserve the API and verify the changes.</pre>
+<button class="key" id="saveSkill">Save skill ZIP</button>
+<p class="note">The ZIP contains no editor contents. Your agent handles code edits and test runs.</p>
+</dialog>
+<script id="bundle" type="text/plain">WORKER</script><script>APP</script></html>

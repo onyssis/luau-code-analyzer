@@ -1,4 +1,7 @@
-:root { color-scheme: dark; scrollbar-color: #434343 #080808; }
+:root {
+  color-scheme: dark;
+  scrollbar-color: #434343 #080808;
+}
 * {
   box-sizing: border-box;
   scrollbar-width: thin;
@@ -485,5 +488,93 @@ footer {
   }
 }
 
-.cm-editor .cm-panels,.cm-editor .cm-tooltip {background:#101010;color:#eee;border-color:#333}
-.cm-editor .cm-panel input,.cm-editor .cm-panel button {background:#202020;color:#eee;border-color:#555}
+.cm-editor .cm-panels,
+.cm-editor .cm-tooltip {
+  background: #101010;
+  color: #eee;
+  border-color: #333;
+}
+.cm-editor .cm-panel input,
+.cm-editor .cm-panel button {
+  background: #202020;
+  color: #eee;
+  border-color: #555;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+#skill,
+#saveSkill {
+  color: #95f6db;
+  border-color: #386556;
+  background: linear-gradient(#1c3b32, #10231e);
+  box-shadow:
+    inset 0 1px #335247,
+    0 2px #091611,
+    0 3px #274139;
+}
+#skill {
+  font-size: 13px;
+  height: 30px;
+}
+dialog {
+  width: min(470px, 92vw);
+  padding: 25px;
+  background: #0d0e0e;
+  border: 1px solid #363a39;
+  color: #f0f3f1;
+  border-radius: 10px;
+  line-height: 1.5;
+}
+dialog::backdrop {
+  background: #000b;
+}
+dialog form {
+  float: right;
+}
+dialog form button {
+  font-size: 25px;
+  line-height: 1;
+  padding: 2px 8px;
+}
+dialog h2 {
+  margin: 0;
+  font-size: 24px;
+}
+dialog p,
+dialog li {
+  color: #c2c5c4;
+}
+dialog ol {
+  padding-left: 20px;
+}
+dialog li {
+  margin-bottom: 12px;
+}
+dialog code,
+dialog pre {
+  font: 13px/1.6 Mono;
+  color: #95f6db;
+}
+dialog pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  background: #000;
+  border-radius: 5px;
+  user-select: all;
+}
+dialog .note {
+  margin-bottom: 0;
+  font-size: 12px;
+  color: #aaa;
+}
+@media (max-width: 810px) {
+  #skill {
+    height: 25px;
+    font-size: 12px;
+  }
+}

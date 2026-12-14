@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { build } from "esbuild";
+import { zipSync } from "fflate";
 const read = (p) => fs.readFileSync(p, "utf8");
 const engine = read("luau.js");
 if (
@@ -51,12 +52,21 @@ for (const pkg of new Set([
   if (lic) notices += "\n" + pkg + "\n" + read(dir + lic);
   else console.warn("No license file:", pkg);
 }
+// One archive supplies both the live browser checker and the installable skill.
+const skill = {};
+for (const file of ["SKILL.md", "agents/openai.yaml", "scripts/analyze.cjs"])
+  skill["luau-refactor/" + file] = fs.readFileSync(
+    "skills/luau-refactor/" + file,
+  );
+for (const file of ["worker.js", "luau.js", "LUAU-LICENSE.txt", "LICENSE"])
+  skill["luau-refactor/assets/" + file] = fs.readFileSync(file);
+const archive = zipSync(skill, { level: 6, mtime: new Date(2020, 0, 1) });
 const fields = {
   ICON:
     "data:image/svg+xml;base64," +
     fs.readFileSync("orbit.svg").toString("base64"),
   CSS: css,
-  WORKER: engine + "\n;" + read("worker.js"),
+  WORKER: Buffer.from(archive).toString("base64"),
   APP: result.outputFiles[0].text,
 };
 fs.writeFileSync(
